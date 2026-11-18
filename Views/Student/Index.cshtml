@@ -18,7 +18,7 @@
 }
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2>Danh sách sinh viên</h2>
-    <a asp-action="Create" class="btn btn-success">Thêm sinh viên</a>
+    <button type="button" class="btn btn-success" onclick="openModal('/Student/Create')">Thêm sinh viên</button>
 </div>
 
 <table class="table table-bordered table-striped table-hover">
@@ -48,8 +48,8 @@
                     <td>@(std.TrainingType == "21" ? "Chính quy" : std.TrainingType)</td>
                     <td>@(std.Faculty != null ? std.Faculty.FacultyName : std.FacultyId)</td>
                     <td>
-                        <a asp-action="Edit" asp-route-id="@std.StudentId" class="btn btn-sm btn-warning">Sửa</a>
-                        <a asp-action="Delete" asp-route-id="@std.StudentId" class="btn btn-sm btn-danger">Xóa</a>
+                        <button type="button" class="btn btn-sm btn-warning" onclick="openModal('/Student/Edit/@std.StudentId')">Sửa</button>
+                        <button type="button" class="btn btn-sm btn-danger" onclick="openModal('/Student/Delete/@std.StudentId')">Xóa</button>
                     </td>
                 </tr>
             }
@@ -61,3 +61,44 @@
             
     </tbody>
 </table>
+
+<div class="modal fade" id="studentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Thông tin sinh viên</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openModal(url) {
+            $('#modalBody').load(url, function () {
+                $('#studentModal').modal('show');
+            });
+        }
+
+        $(document).on('submit', '#modalBody form', function (e) {
+            e.preventDefault();
+            var form = $(this);
+            $.ajax({
+                url: form.attr('action'),
+                type: 'POST',
+                data: form.serialize(),
+                success: function (res) {
+                    if (res.success) {
+                        $('#studentModal').modal('hide');
+                        location.reload();
+                    } else {
+                        $('#modalBody').html(res);
+                    }
+                }
+            });
+        });
+    </script>
+}

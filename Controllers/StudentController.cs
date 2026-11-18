@@ -3,13 +3,16 @@ using Microsoft.EntityFrameworkCore;
 using DemoMVC.Models;
 using DemoMVC.Data;
 using Microsoft.AspNetCore.Mvc.Rendering;
+
 namespace DemoMVC.Controllers;
-public class StudentController: Controller {
+
+public class StudentController : Controller {
     private readonly ApplicationDbContext _context;
 
     public StudentController(ApplicationDbContext context) {
         _context = context;
     }
+
     public IActionResult Index(){
         var students = _context.Students
                                 .Include(s => s.Faculty)
@@ -17,19 +20,17 @@ public class StudentController: Controller {
 
         return View(students);
     }
+
     [HttpPost]
     public IActionResult Index(Student std){
-        
         var data = $"Xin chào: {std.FullName}, sinh ngày {std.Birthday},đến từ: {std.Address}";
-    
-        
         TempData["Data"] = data;
         return RedirectToAction("Index");
     }
 
     public IActionResult Create(){
         ViewBag.FacultyList = new SelectList(_context.Faculties, "FacultyId", "FacultyName");
-        return View();
+        return PartialView();
     }
 
     [HttpPost]
@@ -42,12 +43,13 @@ public class StudentController: Controller {
             std.StudentId = GenerateStudentId(std.EnrollmentYear, std.TrainingType, std.FacultyId);
             _context.Add(std);
             _context.SaveChanges();
-            return RedirectToAction(nameof(Index));
+            return Json(new { success = true });
         }
 
         ViewBag.FacultyList = new SelectList(_context.Faculties, "FacultyId", "FacultyName", std.FacultyId);
-        return View(std);
+        return PartialView(std);
     }
+
     public IActionResult Edit(string? id){
         if (id == null) return NotFound();
 
@@ -55,26 +57,29 @@ public class StudentController: Controller {
         if (student == null) return NotFound();
         ViewBag.FacultyList = new SelectList(_context.Faculties, "FacultyId", "FacultyName", student.FacultyId);
 
-        return View(student);
+        return PartialView(student);
     }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Edit(string? id, Student std){
         if (id != std.StudentId) return NotFound();
 
-        if(ModelState.IsValid){
+        if (ModelState.IsValid){
             var existingStudent = _context.Students.Find(id);
-            if(existingStudent == null) return NotFound();
+            if (existingStudent == null) return NotFound();
+
             existingStudent.FullName = std.FullName;
             existingStudent.Address = std.Address;
             existingStudent.Birthday = std.Birthday;
             existingStudent.FacultyId = std.FacultyId;
             _context.SaveChanges();
-            return RedirectToAction(nameof(Index));
+            return Json(new { success = true });
         }
         ViewBag.FacultyList = new SelectList(_context.Faculties, "FacultyId", "FacultyName", std.FacultyId);
-        return View(std);
+        return PartialView(std);
     }
+
     public IActionResult Delete(string? id){
         if (id == null) return NotFound();
 
@@ -82,8 +87,10 @@ public class StudentController: Controller {
                               .Include(s => s.Faculty)
                               .FirstOrDefault(s => s.StudentId == id);
         if (student == null) return NotFound();
-        return View(student);
+
+        return PartialView(student);
     }
+
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public IActionResult DeleteConfirm(string id){
@@ -92,7 +99,7 @@ public class StudentController: Controller {
             _context.Students.Remove(student);
             _context.SaveChanges();
         }
-        return RedirectToAction(nameof(Index));
+        return Json(new { success = true });
     }
 
     private string GenerateStudentId(int enrollmentYear, string trainingType, string facultyId){
@@ -105,7 +112,7 @@ public class StudentController: Controller {
         int nextSequence = 1;
 
         if (lastStudent != null && lastStudent.StudentId.Length >= 10) {
-            string lastSequenceStr = lastStudent.StudentId.Substring(6,4);
+            string lastSequenceStr = lastStudent.StudentId.Substring(6, 4);
 
             if (int.TryParse(lastSequenceStr, out int currentSequence)) {
                 nextSequence = currentSequence + 1;

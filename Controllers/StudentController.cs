@@ -13,11 +13,23 @@ public class StudentController : Controller {
         _context = context;
     }
 
-    public IActionResult Index(){
-        var students = _context.Students
-                                .Include(s => s.Faculty)
-                                .ToList();
+    public IActionResult Index(string searchString, int? pageNumber){
+        var query = _context.Students.Include(s => s.Faculty).AsQueryable();
 
+        if (!string.IsNullOrEmpty(searchString)) {
+            query = query.Where(s => s.FullName.Contains(searchString) || s.StudentId.Contains(searchString));
+        }
+
+        int pageSize = 5;
+        int page = pageNumber ?? 1;
+        int totalItems = query.Count();
+        int totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
+
+        ViewBag.SearchString = searchString;
+        ViewBag.CurrentPage = page;
+        ViewBag.TotalPages = totalPages;
+
+        var students = query.Skip((page - 1) * pageSize).Take(pageSize).ToList();
         return View(students);
     }
 

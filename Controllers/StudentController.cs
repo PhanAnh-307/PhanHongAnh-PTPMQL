@@ -36,12 +36,10 @@ public class StudentController: Controller {
     [ValidateAntiForgeryToken]
     public IActionResult Create(Student std)
     {
-        std.StudentId = GenerateStudentId(std.EnrollmentYear, std.TrainingType, std.FacultyId);
-
         ModelState.Remove("StudentId");
 
         if (ModelState.IsValid) {
-            
+            std.StudentId = GenerateStudentId(std.EnrollmentYear, std.TrainingType, std.FacultyId);
             _context.Add(std);
             _context.SaveChanges();
             return RedirectToAction(nameof(Index));
@@ -55,6 +53,8 @@ public class StudentController: Controller {
 
         var student = _context.Students.Find(id);
         if (student == null) return NotFound();
+        ViewBag.FacultyList = new SelectList(_context.Faculties, "FacultyId", "FacultyName", student.FacultyId);
+
         return View(student);
     }
     [HttpPost]
@@ -63,7 +63,12 @@ public class StudentController: Controller {
         if (id != std.StudentId) return NotFound();
 
         if(ModelState.IsValid){
-            _context.Update(std);
+            var existingStudent = _context.Students.Find(id);
+            if(existingStudent == null) return NotFound();
+            existingStudent.FullName = std.FullName;
+            existingStudent.Address = std.Address;
+            existingStudent.Birthday = std.Birthday;
+            existingStudent.FacultyId = std.FacultyId;
             _context.SaveChanges();
             return RedirectToAction(nameof(Index));
         }

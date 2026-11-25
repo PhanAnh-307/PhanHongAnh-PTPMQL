@@ -18,7 +18,10 @@
 }
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2>Danh sách sinh viên</h2>
+    @if (User.IsInRole("Admin"))
+    {
     <button type="button" class="btn btn-success" onclick="openModal('/Student/Create')">Thêm sinh viên</button>
+    }
 </div>
 
 <form asp-action="Index" method="get" class="mb-3">
@@ -43,7 +46,9 @@
             <th>Địa chỉ</th>
             <th>Hệ ĐT</th>
             <th>Khoa/Ngành</th>
+            @if (User.IsInRole("Admin")) {
             <th>Thao tác</th>
+            }
         </tr>
     </thead>
     <tbody>
@@ -60,8 +65,10 @@
                     <td>@(std.TrainingType == "21" ? "Chính quy" : std.TrainingType)</td>
                     <td>@(std.Faculty != null ? std.Faculty.FacultyName : std.FacultyId)</td>
                     <td>
+                        @if (User.IsInRole("Admin")) {
                         <button type="button" class="btn btn-sm btn-warning" onclick="openModal('/Student/Edit/@std.StudentId')">Sửa</button>
                         <button type="button" class="btn btn-sm btn-danger" onclick="openModal('/Student/Delete/@std.StudentId')">Xóa</button>
+                        }
                     </td>
                 </tr>
             }

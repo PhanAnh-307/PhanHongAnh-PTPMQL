@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "d:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj": {}
+    "D:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj": {}
   },
   "projects": {
-    "d:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj": {
+    "D:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "d:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj",
+        "projectUniqueName": "D:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj",
         "projectName": "DemoMVC",
-        "projectPath": "d:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj",
+        "projectPath": "D:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj",
         "packagesPath": "C:\\Users\\PhanAnh\\.nuget\\packages\\",
-        "outputPath": "d:\\Schools\\PTPMQL lan3\\DemoMVC\\obj\\",
+        "outputPath": "D:\\Schools\\PTPMQL lan3\\DemoMVC\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\PhanAnh\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -44,6 +44,10 @@
         "net10.0": {
           "targetAlias": "net10.0",
           "dependencies": {
+            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[10.0.12, )"
+            },
             "Microsoft.EntityFrameworkCore.Design": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "All",

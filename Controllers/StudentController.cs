@@ -3,9 +3,11 @@ using Microsoft.EntityFrameworkCore;
 using DemoMVC.Models;
 using DemoMVC.Data;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Authorization;
 
 namespace DemoMVC.Controllers;
 
+[Authorize]
 public class StudentController : Controller {
     private readonly ApplicationDbContext _context;
 
@@ -40,12 +42,14 @@ public class StudentController : Controller {
         return RedirectToAction("Index");
     }
 
+    [Authorize(Roles = "Admin")]
     public IActionResult Create(){
         ViewBag.FacultyList = new SelectList(_context.Faculties, "FacultyId", "FacultyName");
         return PartialView();
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
     public IActionResult Create(Student std)
     {
@@ -62,6 +66,7 @@ public class StudentController : Controller {
         return PartialView(std);
     }
 
+    [Authorize(Roles = "Admin")]
     public IActionResult Edit(string? id){
         if (id == null) return NotFound();
 
@@ -73,6 +78,7 @@ public class StudentController : Controller {
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
     public IActionResult Edit(string? id, Student std){
         if (id != std.StudentId) return NotFound();
@@ -92,6 +98,7 @@ public class StudentController : Controller {
         return PartialView(std);
     }
 
+    [Authorize(Roles = "Admin")]
     public IActionResult Delete(string? id){
         if (id == null) return NotFound();
 
@@ -104,6 +111,7 @@ public class StudentController : Controller {
     }
 
     [HttpPost, ActionName("Delete")]
+    [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
     public IActionResult DeleteConfirm(string id){
         var student = _context.Students.Find(id);

@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using DemoMVC.Data;
+using DemoMVC.Models;
 using DemoMVC.Services;
 using Microsoft.Extensions.Options;
 var builder = WebApplication.CreateBuilder(args);
@@ -18,6 +19,17 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 builder.Services.AddTransient<IEmailSender, EmailSender>();
+
+builder.Services.AddAuthorization(options =>
+{
+    foreach (var permission in Permissions.GetAll())
+    {
+        options.AddPolicy(permission.Value, policy =>
+            policy.RequireAssertion(context =>
+                context.User.IsInRole("Admin") ||
+                context.User.HasClaim("Permission", permission.Value)));
+    }
+});
 
 var app = builder.Build();
 

@@ -1,0 +1,12 @@
+@model Microsoft.AspNetCore.Identity.IdentityRole
+
+<form asp-action="Edit" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Tên Role</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-warning">Lưu thay đổi</button>
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+</form>

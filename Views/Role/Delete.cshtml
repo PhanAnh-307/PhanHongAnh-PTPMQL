@@ -1,0 +1,9 @@
+@model Microsoft.AspNetCore.Identity.IdentityRole
+
+<form asp-action="Delete" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <p>Bạn có chắc chắn muốn xóa role <strong>@Model.Name</strong> không?</p>
+    <button type="submit" class="btn btn-danger">Đồng ý xóa</button>
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+</form>

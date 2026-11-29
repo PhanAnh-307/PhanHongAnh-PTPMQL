@@ -15,6 +15,7 @@ public class StudentController : Controller {
         _context = context;
     }
 
+    [Authorize(Policy = Permissions.Student.View)]
     public IActionResult Index(string searchString, int? pageNumber){
         var query = _context.Students.Include(s => s.Faculty).AsQueryable();
 
@@ -36,20 +37,21 @@ public class StudentController : Controller {
     }
 
     [HttpPost]
+    [Authorize(Policy = Permissions.Student.View)]
     public IActionResult Index(Student std){
         var data = $"Xin chào: {std.FullName}, sinh ngày {std.Birthday},đến từ: {std.Address}";
         TempData["Data"] = data;
         return RedirectToAction("Index");
     }
 
-    [Authorize(Roles = "Admin")]
+    [Authorize(Policy = Permissions.Student.Create)]
     public IActionResult Create(){
         ViewBag.FacultyList = new SelectList(_context.Faculties, "FacultyId", "FacultyName");
         return PartialView();
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Policy = Permissions.Student.Create)]
     [ValidateAntiForgeryToken]
     public IActionResult Create(Student std)
     {
@@ -66,7 +68,7 @@ public class StudentController : Controller {
         return PartialView(std);
     }
 
-    [Authorize(Roles = "Admin")]
+    [Authorize(Policy = Permissions.Student.Edit)]
     public IActionResult Edit(string? id){
         if (id == null) return NotFound();
 
@@ -78,7 +80,7 @@ public class StudentController : Controller {
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Policy = Permissions.Student.Edit)]
     [ValidateAntiForgeryToken]
     public IActionResult Edit(string? id, Student std){
         if (id != std.StudentId) return NotFound();
@@ -98,7 +100,7 @@ public class StudentController : Controller {
         return PartialView(std);
     }
 
-    [Authorize(Roles = "Admin")]
+    [Authorize(Policy = Permissions.Student.Delete)]
     public IActionResult Delete(string? id){
         if (id == null) return NotFound();
 
@@ -111,7 +113,7 @@ public class StudentController : Controller {
     }
 
     [HttpPost, ActionName("Delete")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Policy = Permissions.Student.Delete)]
     [ValidateAntiForgeryToken]
     public IActionResult DeleteConfirm(string id){
         var student = _context.Students.Find(id);

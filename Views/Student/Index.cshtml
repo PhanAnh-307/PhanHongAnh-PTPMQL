@@ -7,10 +7,16 @@
     }
 </div>
 
+@using DemoMVC.Models
+@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService AuthorizationService
 @model IEnumerable<DemoMVC.Models.Student>
 
 @{
     ViewData["Title"] = "Danh sách sinh viên";
+    bool canCreate = (await AuthorizationService.AuthorizeAsync(User, Permissions.Student.Create)).Succeeded;
+    bool canEdit = (await AuthorizationService.AuthorizeAsync(User, Permissions.Student.Edit)).Succeeded;
+    bool canDelete = (await AuthorizationService.AuthorizeAsync(User, Permissions.Student.Delete)).Succeeded;
 }
 
 @{
@@ -18,7 +24,7 @@
 }
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2>Danh sách sinh viên</h2>
-    @if (User.IsInRole("Admin"))
+    @if (canCreate)
     {
     <button type="button" class="btn btn-success" onclick="openModal('/Student/Create')">Thêm sinh viên</button>
     }
@@ -46,7 +52,7 @@
             <th>Địa chỉ</th>
             <th>Hệ ĐT</th>
             <th>Khoa/Ngành</th>
-            @if (User.IsInRole("Admin")) {
+            @if (canEdit || canDelete) {
             <th>Thao tác</th>
             }
         </tr>
@@ -64,12 +70,19 @@
                     <td>@std.Address</td>
                     <td>@(std.TrainingType == "21" ? "Chính quy" : std.TrainingType)</td>
                     <td>@(std.Faculty != null ? std.Faculty.FacultyName : std.FacultyId)</td>
+                    @if (canEdit || canDelete)
+                    {
                     <td>
-                        @if (User.IsInRole("Admin")) {
+                        @if (canEdit)
+                        {
                         <button type="button" class="btn btn-sm btn-warning" onclick="openModal('/Student/Edit/@std.StudentId')">Sửa</button>
+                        }
+                        @if (canDelete)
+                        {
                         <button type="button" class="btn btn-sm btn-danger" onclick="openModal('/Student/Delete/@std.StudentId')">Xóa</button>
                         }
                     </td>
+                    }
                 </tr>
             }
         }else{

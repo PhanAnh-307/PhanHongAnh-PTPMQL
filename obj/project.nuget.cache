@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "cqNNqbpSQAE=",
+  "dgSpecHash": "khnj9iDycMg=",
   "success": true,
-  "projectFilePath": "D:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj",
+  "projectFilePath": "d:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\PhanAnh\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\PhanAnh\\.nuget\\packages\\microsoft.aspnetcore.identity.entityframeworkcore\\10.0.12\\microsoft.aspnetcore.identity.entityframeworkcore.10.0.12.nupkg.sha512",

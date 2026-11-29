@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj": {}
+    "d:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj": {}
   },
   "projects": {
-    "D:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj": {
+    "d:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj",
+        "projectUniqueName": "d:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj",
         "projectName": "DemoMVC",
-        "projectPath": "D:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj",
+        "projectPath": "d:\\Schools\\PTPMQL lan3\\DemoMVC\\DemoMVC.csproj",
         "packagesPath": "C:\\Users\\PhanAnh\\.nuget\\packages\\",
-        "outputPath": "D:\\Schools\\PTPMQL lan3\\DemoMVC\\obj\\",
+        "outputPath": "d:\\Schools\\PTPMQL lan3\\DemoMVC\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\PhanAnh\\AppData\\Roaming\\NuGet\\NuGet.Config"
